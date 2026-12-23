@@ -8,7 +8,7 @@
 		"Diantina"
 	],
 	"contact": {
-		"homepage": "https://modrinth.com/mod/sprinttoggle",
+		"homepage": "https://github.com/Diantina/sprinttoggle",
 		"sources": "https://github.com/Diantina/SprintToggle",
 		"issues": "https://github.com/Diantina/SprintToggle/issues"
 	},
@@ -28,5 +28,14 @@
 		"minecraft": "~26.4",
 		"java": ">=25",
 		"fabric-api": "*"
+	},
+	"custom": {
+		"modmenu": {
+			"links": {
+				"modmenu.modrinth": "https://modrinth.com/mod/sprinttoggle",
+				"modmenu.curseforge": "https://www.curseforge.com/minecraft/mc-mods/sprinttoggle",
+				"sprint-toggle.link.planetminecraft": "https://www.planetminecraft.com/mod/sprinttoggle/"
+			}
+		}
 	}
 }
