@@ -17,7 +17,7 @@ public class SprintToggleClient implements ClientModInitializer {
 	
 	public static boolean sprintEnabled = true;
 
-	private static  final Path CONFIG_FILE =
+	private static final Path CONFIG_FILE =
 					FabricLoader.getInstance()
 							.getConfigDir()
 							.resolve("sprinttoggle.properties");
