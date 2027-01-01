@@ -34,7 +34,7 @@ public abstract class ControlsScreenMixin extends OptionsSubScreen {
 						0,
 						150,
 						20,
-						Component.translatableWithFallback("sprint-toggle.options.sprinting",
+						Component.translatableWithFallback("sprint-toggle.options.sprinting", "Sprinting"),
 						(button, value) -> SprintToggleClient.setSprintEnabled(value)
 					),
 				null
