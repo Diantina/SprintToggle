@@ -10,6 +10,8 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Properties;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class SprintToggleClient implements ClientModInitializer {
 	
@@ -19,6 +21,8 @@ public class SprintToggleClient implements ClientModInitializer {
 					FabricLoader.getInstance()
 							.getConfigDir()
 							.resolve("sprinttoggle.properties");
+
+	private static final Logger LOGGER = LoggerFactory.getLogger("sprint-toggle");
 	
 	@Override
 	public void onInitializeClient() {
@@ -47,9 +51,10 @@ public class SprintToggleClient implements ClientModInitializer {
 
 			if (value != null) {
 				sprintEnabled = Boolean.parseBoolean(value);
+				LOGGER.info("Loaded sprintEnabled={} from {}", sprintEnabled, CONFIG_FILE);
 			}
 		} catch (IOException e) {
-			e.printStackTrace();
+			LOGGER.error("Config error", e);
 		}
 	}
 
@@ -65,9 +70,10 @@ public class SprintToggleClient implements ClientModInitializer {
 				StandardCharsets.UTF_8
 			)) {
 				properties.store(writer, "SprintToggle configuration");
+				LOGGER.info("Saved sprintEnabled={} to {}", sprintEnabled, CONFIG_FILE);
 			}
 		} catch (IOException e) {
-			e.printStackTrace();
+			LOGGER.error("Config error", e);
 		}
 	}
 }
