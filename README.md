@@ -6,4 +6,3 @@ Adds an ON/OFF button for sprinting in the Controls menu. It is on by default an
 
 - Minecraft Java Edition 26.4
 - Fabric Loader
-- Fabric API
