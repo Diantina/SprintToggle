@@ -7,6 +7,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.options.OptionsSubScreen;
 import net.minecraft.client.gui.screens.options.controls.ControlsScreen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.CommonComponents;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -24,8 +25,8 @@ public abstract class ControlsScreenMixin extends OptionsSubScreen {
 		if (this.list != null) {
 			this.list.addSmall(
 				CycleButton.booleanBuilder(
-					Component.literal("ON"),
-					Component.literal("OFF"),
+					CommonComponents.OPTION_ON,
+					CommonComponents.OPTION_OFF,
 					SprintToggleClient.sprintEnabled
 				)
 					.create(
@@ -33,9 +34,8 @@ public abstract class ControlsScreenMixin extends OptionsSubScreen {
 						0,
 						150,
 						20,
-						Component.literal("Sprinting"),
-						(button, value) -> { SprintToggleClient.setSprintEnabled(value);
-						 }
+						Component.translatableWithFallback("sprint-toggle.options.sprinting",
+						(button, value) -> SprintToggleClient.setSprintEnabled(value)
 					),
 				null
 			);
